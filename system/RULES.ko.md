@@ -1,5 +1,5 @@
 > **Canonical: [`RULES.md`](RULES.md) (English).** This is a translation and may lag.
-> Synced from commit: `fb134ea`.
+> Synced from commit: `476a9fa` (2026-10-27, 0.2.0 candidate).
 > 이 문서는 번역본입니다. 규칙이 어긋나면 영어 정본이 우선합니다.
 
 # RULES — Shared Brain Lite 운영 규칙
@@ -15,6 +15,9 @@
 5. 현재 작업에 연결된 task·spec만 추가로 읽는다.
 
 전체 저장소를 매번 통독하지 않는다.
+
+`context.md`에는 현재 상태·다음 행동·중요한 제약·링크만 짧게 둔다. 경과는 연결된 문서에
+남긴다. session은 그때의 사실이므로 옛 결론으로 행동하기 전에 현재 정본을 확인한다.
 
 ## 읽기 계층
 
@@ -35,6 +38,8 @@ inbox → planning/spec → tasks/backlog → tasks/doing → tasks/done
 - task 착수 시 `doing/`으로 옮기고 `agent`, `started`를 채운다.
 - 완료 시 `done/`으로 옮기고 `finished`, `closed_reason`, `result`를 채운다.
 - 한 task에는 한 명의 활성 작성자만 둔다.
+- task가 달라도 같은 프로젝트 영역과 공용 규칙 파일은 활성 작성자 한 명으로 조정한다.
+  공유 상태를 다시 읽은 뒤 완료·폐기를 판단한다.
 
 필드 이름과 허용값은 `system/conventions.md`에 전부 적혀 있다. 채우지 않으면
 `brain-lint`가 거부하므로 추측하지 말고 표를 본다.
@@ -61,6 +66,18 @@ python infra/new-session.py {slug} --agent {이름} --tags {태그} \
 - 현재 상태 변화는 `system/context.md`에 반영한다.
 - 재사용 가능한 교훈은 `knowledge/`에 승격한다.
 - 사소한 문구 수정은 task와 session을 생략할 수 있다.
+- Git 밖의 설치·제거·설정 변경은 적용 기기를 적는다. 저장소를 공유해도 기기 상태는
+  공유되지 않는다.
+
+## 적용 범위와 확장
+
+이 규칙은 이 저장소에 적용한다. 다른 저장소의 작업은 그 저장소 자체 규칙을 따른다.
+재사용 로직과 파일 형식은 도구 중립으로 둔다. 선택 어댑터는 에이전트 도구를 쓰되,
+어댑터 없이도 셸에서 코어를 호출할 수 있어야 한다.
+
+설정·문제 진단 시 `python infra/brain-check.py`를 실행한다. 매 session 필수 절차는 아니다.
+실행 환경·Git·hook 연결·lint 결과를 변경 없이 보여준다. hook 파일이 같다는 사실은
+실행 증거가 아니다. [업데이트·검증 절차](../UPGRADING.md)를 참고한다.
 
 ## Research 기록
 
