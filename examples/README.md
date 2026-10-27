@@ -11,6 +11,9 @@ purely to show their shape, and the live tree ships empty.
 | `sessions/2026-07-28-starter-handoff-hardening.md` | A filled session summary — the four sections: what was done, decisions, open items, cautions |
 | `tasks/T2026-07-28-research-conventions.md` | A closed task — every field you fill in when moving to `done/` |
 | `tasks/T2026-08-30-english-canonical.md` | A closed task with a linked spec — see `specs/english-canonical.md` and ADR-003 |
+| `memory/README.md` | A synthetic current-state/history example and optional fresh-session retrieval walkthrough |
+| `tasks/T2026-10-27-lite-reliability.md` | Completed compatible reliability update, with local verification and CI limits |
+| `sessions/2026-10-27-lite-reliability.md` | The update's generated session summary, packaged outside the live tree |
 
 ## Cautions
 

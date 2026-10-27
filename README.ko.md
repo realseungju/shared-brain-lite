@@ -108,7 +108,12 @@ live 트리는 **의도적으로 비어 있습니다** — session 요약 없음
 - 태그·훅이 있는 session 요약과 append-only index
 - task/session 생성기
 - pre-commit과 GitHub Actions에 연결된 `brain-lint` 구조 검사
+- context 길이 경고와 필요할 때 실행하는 읽기 전용 환경·hook 진단
+- 임시 Git 저장소에서 실제 커밋 통과·거부를 확인하는 시험
 - spec·knowledge 노드·연구 문서·실험 기록 템플릿
+
+[현재 상태·이력 예시](examples/memory/README.md)는 옛 아이디어와 현재 결론을 구분하는
+방법을 보여줍니다. 새 연구 문서 스키마를 강제하지 않습니다.
 
 ## 포함하지 않는 기능
 
@@ -129,21 +134,30 @@ opt-in task는 `tasks/backlog/`에 있습니다.
 git config core.hooksPath infra/hooks
 ```
 
-AI에게 **실제로 도는지도 확인해 달라고 요청하세요** — 있다고 믿는데 안 도는 게이트는
-없느니만 못합니다.
+AI에게 연결 상태와 배포 hook의 실제 작동을 함께 확인해 달라고 요청하세요.
 
 ```sh
-git commit --allow-empty -m "hook check"   # "brain-lint: clean ✓"가 찍혀야 정상
+python infra/brain-check.py
+python -m unittest discover -s infra/tests -p test_pre_commit_hook.py -v
 ```
 
-GitHub Actions가 push·PR마다 같은 lint와 테스트를 돌리므로, 로컬 훅이 빠져도 CI가 잡습니다.
+진단은 읽기 전용이며 OK·WARN·SKIP·ERROR를 구분합니다. `--json`으로 구조화된 결과를
+받을 수 있습니다. hook 파일 일치는 연결 확인이며 실행 증거는 아닙니다. 시험은 임시
+저장소에서 실제 커밋을 통과·거부하므로 사용자 기록과 Git 이력을 바꾸지 않습니다.
+context가 4,000자를 넘으면 경고하지만 커밋을 막지는 않습니다. 매 session 추가 절차도 아닙니다.
+
+GitHub Actions는 Ubuntu·Windows, Python 3.10·현재 버전에서 lint와 테스트를 실행하도록
+구성돼 있습니다. 커스텀 hook과 검증 한계는 [업데이트 안내](UPGRADING.md)를 참고하세요.
 
 ## 둘 이상이 같이 쓸 때
 
 각자 자기 사본을 쓰거나, 하나의 repo를 공유할 수 있습니다. 공유한다면
 `system/sessions/index.md`가 append-only라 두 사람이 session을 닫을 때마다 확정적으로
 충돌합니다 — `.gitattributes`에 `merge=union`을 걸어 두어 양쪽 줄이 모두 보존됩니다.
-task·session 본문은 1항목=1파일이라 충돌면이 없습니다.
+task·session 본문은 1항목=1파일이지만 같은 영역의 수정은 조정해야 합니다. 같은 프로젝트
+영역이나 공용 규칙 파일은 활성 작성자 한 명으로 맞춥니다. 옛 session으로 판단하거나
+완료를 선언하기 전에 현재 정본과 중요한 제약을 다시 읽습니다. 다른 저장소의 작업은
+그 저장소 자체 규칙을 따릅니다.
 
 ## 원칙
 
@@ -151,6 +165,14 @@ task·session 본문은 1항목=1파일이라 충돌면이 없습니다.
 - 저장소 전체가 아니라 필요한 Tier만 읽습니다.
 - inbox 항목은 Spec이나 task가 되기 전에 구현하지 않습니다.
 - 실제 비밀정보·개인정보·대용량 연구 산출물은 공개 저장소에 넣지 않습니다.
+
+## 버전과 업데이트
+
+배포 이력은 [CHANGELOG.md](CHANGELOG.md)에 기록합니다. frontmatter·필수 섹션 제목·
+생성기 출력 같은 기록 스키마가 바뀌면 호환성 변경으로 명시합니다.
+
+기존 사본을 쓰고 있다면 [선택 업데이트 안내](UPGRADING.md)를 따릅니다. 실제 기록과
+커스텀 규칙을 보존하세요. live 트리 비움은 배포 템플릿에만 적용하는 포장 조건입니다.
 
 ## License
 

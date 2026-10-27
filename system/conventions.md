@@ -80,3 +80,19 @@ Conventional Commits are recommended.
 - Do not copy the same content into several documents.
 - Keep current state and reusable knowledge apart.
 - Leave what the next agent needs, and no more.
+
+## Current state and history
+
+Keep `system/context.md` within a **4,000-character reading budget**. `brain-lint` counts
+Unicode characters, including Markdown and whitespace, with normalized newlines. Exceeding
+the budget prints WARN and exits 0; exactly 4,000 is allowed. This is an editorial limit,
+not a token estimate. Structural errors still exit 1; unreadable input exits 2.
+
+Keep current state, next action, important constraints, and canonical links in context.
+Put detailed conclusions in the project's named canonical document. Keep dated history
+separate from current conclusions; add a correction when an old conclusion changes.
+Preserve important restrictions when shortening a summary. Do not infer current validity
+from an old session, a completion marker, or a copied measurement.
+
+The [worked example](../examples/memory/README.md) shows this separation. It adds no required
+research headings or fields. `brain-lint` does not check research contents (ADR-001).

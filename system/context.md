@@ -2,6 +2,7 @@
 
 > Every agent reads this before working. **Replace it with your real situation.**
 > Keep it to one page — the longer it gets, the more every session pays at Tier 0.
+> `brain-lint` warns above 4,000 characters. Keep history in linked documents.
 > For a filled-in example, see `examples/`.
 
 ## What this repository is
@@ -18,6 +19,10 @@ field schema → `system/conventions.md`)
 | Project | State | Next step | Canonical doc |
 |---|---|---|---|
 |  | planning / active / running |  | `research/{slug}/overview.md` |
+
+## Important constraints
+
+- (Keep restrictions that must survive a short summary, with a link to their source.)
 
 ## Priorities
 
