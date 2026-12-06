@@ -2,7 +2,7 @@
 
 A lightweight starter for using a Git repository as **shared long-term memory across AI agents**.
 
-한국어 문서: [README.ko.md](README.ko.md)
+[Quick Start (Korean)](https://realseungju.github.io/shared-brain-lite/quick-start/) · 한국어 문서: [README.ko.md](README.ko.md)
 
 Chat sessions forget. Different tools — Claude, Codex, Gemini, Copilot — don't share memory
 with each other. This repo makes the *repository* the memory instead: plain Markdown, one

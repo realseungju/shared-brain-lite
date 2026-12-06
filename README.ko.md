@@ -2,7 +2,7 @@
 
 여러 AI 에이전트가 Git 저장소를 **공용 장기 기억**으로 쓰기 위한 경량 스타터입니다.
 
-English: [README.md](README.md)
+[빠른 시작](https://realseungju.github.io/shared-brain-lite/quick-start/) · English: [README.md](README.md)
 
 채팅 세션은 잊습니다. Claude·Codex·Gemini·Copilot은 서로의 기억을 공유하지 않습니다.
 이 저장소는 기억을 *저장소 자체*에 둡니다 — 평문 Markdown, 모든 도구가 읽는 단일 진입점,
