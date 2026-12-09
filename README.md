@@ -112,7 +112,12 @@ adding a new AI tool means adding one more stub — not one more copy of the rul
 - Session summaries with tags, hooks, and an append-only index
 - Task and session generators
 - `brain-lint` structural checks, wired into pre-commit and GitHub Actions
+- Nonblocking context-length advice and on-demand read-only runtime/hook diagnostics
+- Real hook acceptance/rejection tests in temporary Git repositories
 - Templates for specs, knowledge nodes, research notes, and experiment records
+
+See the [current-state/history example](examples/memory/README.md) for keeping old ideas
+separate from current conclusions without adding a mandatory research schema.
 
 ## Not included
 
@@ -133,22 +138,34 @@ every commit. The command it will use is:
 git config core.hooksPath infra/hooks
 ```
 
-Ask the agent to verify that it actually fires — a gate you believe in but that never runs
-is worse than no gate:
+Ask the agent to check the connection and verify the distributed hook's behavior:
 
 ```sh
-git commit --allow-empty -m "hook check"   # should print "brain-lint: clean ✓"
+python infra/brain-check.py
+python -m unittest discover -s infra/tests -p test_pre_commit_hook.py -v
 ```
 
-GitHub Actions runs the same lint and the test suite on every push and PR, so CI catches it
-even if the local hook is missing.
+The diagnostic is read-only and distinguishes OK, WARN, SKIP, and ERROR; use `--json` for
+structured output. Matching hook files prove connection, not execution. The tests make
+real accepted and rejected commits in temporary repositories, leaving your records and
+Git history alone. A warning above the 4,000-character context budget does not block
+commits. Diagnostics are on demand, not an extra startup step.
+
+GitHub Actions runs lint and tests on Ubuntu and Windows, with Python 3.10 and current
+Python. This provides another check when a local hook is missing. For limits and handling
+custom hooks, see [UPGRADING.md](UPGRADING.md).
 
 ## Working with someone else
 
 Each person can keep their own copy, or you can share one repo. If you share one, note that
 `system/sessions/index.md` is append-only and will conflict whenever two people close a
 session — `.gitattributes` already sets `merge=union` on it, which keeps both sides' lines.
-Task and session bodies are one-item-per-file, so they don't conflict.
+Task and session bodies are one-item-per-file; overlapping edits still need coordination.
+
+Coordinate one active writer for the same project area or shared rules file. Different
+task files do not make overlapping edits to the same project safe. Before acting on an old
+session or marking work complete, re-read the current canonical document and its important
+constraints. A repository's own rules govern work there.
 
 ## Principles
 
@@ -162,6 +179,9 @@ Task and session bodies are one-item-per-file, so they don't conflict.
 Releases are tagged and recorded in [CHANGELOG.md](CHANGELOG.md). A change to the record
 schema — frontmatter fields, enforced section headings, generator output — is a breaking
 change and is called out there.
+
+Already using a copy? Follow [the selective-upgrade guide](UPGRADING.md). Keep your live
+records and custom rules; the empty live tree is a template packaging property.
 
 ## License
 

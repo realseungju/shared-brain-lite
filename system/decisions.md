@@ -74,3 +74,19 @@ much as the decision itself.
   - `shared-brain-research` is downstream and is not touched here. It picks this up through
     the `UPSTREAM.md` procedure, selectively, on its own schedule.
   - Spec: `specs/english-canonical.md`. Task: `T2026-08-30-english-canonical`.
+
+## ADR-004: Adopt small reliability checks without importing parent operations
+- Date: 2026-10-27
+- Status: accepted
+- Decision: Add a nonblocking 4,000-character context budget, an on-demand read-only
+  runtime/Git/hook/lint check, real temporary-repository hook tests, current-state examples,
+  and a selective-upgrade guide. Keep the existing record schema and startup reading path.
+- Rationale: The parent brain's reusable lessons are that old records can look current,
+  installed gates can fail to run, and broad automatic checks can create recurring false
+  positives. Small observable checks address those risks without importing machine paths,
+  model roles, private memory, external services, or automatic Git integration.
+- Consequences: Warnings do not block existing records. No research structure is enforced
+  (ADR-001), personal remains opt-in (ADR-002), and English stays canonical (ADR-003).
+  Hook file matching is reported separately from real execution proof. Diagnostic
+  failures remain explicit; diagnosis never installs hooks or changes records.
+  Spec: `specs/lite-reliability.md`.

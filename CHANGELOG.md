@@ -9,6 +9,34 @@ breaking change.
 
 ## [Unreleased]
 
+Planned version: **0.2.0**. No release tag has been published for this section.
+
+### Added
+
+- A nonblocking warning above 4,000 Unicode characters in `system/context.md`, with a
+  concrete suggestion to move history to linked documents while retaining constraints.
+- `infra/brain-check.py` for on-demand read-only runtime, Git-root, hook-connection, and
+  lint diagnostics; text and versioned JSON distinguish OK, WARN, SKIP, and ERROR.
+- Real temporary-repository commit tests for hook acceptance, rejection, runtime fallback,
+  and warning-only commits. CI now covers Ubuntu and Windows with Python 3.10 and current
+  Python, using the existing pinned Actions.
+- `UPGRADING.md` for selective adoption without replacing live memory or custom rules.
+- Synthetic current-state/history examples and an optional fresh-session walkthrough.
+- ADR-004 and matching English/Korean operating guidance for scope, constraints,
+  machine-specific effects, and tool-neutral cores with optional adapters.
+
+### Changed
+
+- The hook now requires a runnable Python 3.10+ candidate, matching the documented minimum.
+- Lint prints WARN distinctly from clean; unreadable input returns exit 2 instead of a
+  traceback. Structural errors still exit 1; clean and warning-only checks exit 0.
+
+### Compatibility
+
+- No record-schema or generator-output change. Existing task and session files do not
+  require migration. No new research fields or automatic state changes.
+- The live tree remains empty in the distributed template; adopter records stay intact.
+
 ## [0.1.0] — 2026-08-30
 
 First tagged release. The starter has been in use since 2026-07-28; this marks the point at

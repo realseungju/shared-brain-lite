@@ -23,6 +23,33 @@ class BrainLintTests(unittest.TestCase):
         result = self.lint()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_context_budget_boundary_and_unicode(self) -> None:
+        for content, warns in (("x" * 4_000, False), ("가" * 4_000, False), ("가" * 4_001, True)):
+            with self.subTest(characters=len(content), warns=warns):
+                write(self.root / "system/context.md", content)
+                result = self.lint()
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual("[WARN]" in result.stdout, warns)
+                if warns:
+                    self.assertIn("4,001", result.stdout)
+                    self.assertIn("important constraints", result.stdout)
+                    self.assertNotIn("brain-lint: clean", result.stdout)
+
+    def test_warning_does_not_hide_structural_errors(self) -> None:
+        write(self.root / "system/context.md", "x" * 4_001)
+        (self.root / "AGENTS.md").unlink()
+        result = self.lint()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("[ERROR]", result.stdout)
+        self.assertIn("[WARN]", result.stdout)
+
+    def test_unreadable_text_is_a_failure_not_clean(self) -> None:
+        (self.root / "system/context.md").write_bytes(b"\xff\xfe")
+        result = self.lint()
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("[FATAL]", result.stderr)
+        self.assertNotIn("brain-lint: clean", result.stdout)
+
     def test_task_requires_matching_id(self) -> None:
         write(
             self.root / "tasks/backlog/T2026-07-28-example.md",

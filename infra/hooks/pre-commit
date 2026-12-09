@@ -7,14 +7,14 @@ set -eu
 PY=""
 for candidate in python3 python py; do
   if command -v "$candidate" >/dev/null 2>&1 &&
-     "$candidate" -c "import sys; sys.exit(0)" >/dev/null 2>&1; then
+     "$candidate" -c "import sys; sys.exit(sys.version_info < (3, 10))" >/dev/null 2>&1; then
     PY="$candidate"
     break
   fi
 done
 
 if [ -z "$PY" ]; then
-  echo "pre-commit: found no runnable Python (python3, python, and py all failed)." >&2
+  echo "pre-commit: found no runnable Python 3.10+ (python3, python, and py all failed)." >&2
   echo "  Install Python 3.10+. Do not skip with --no-verify - that is the same as having no gate." >&2
   exit 1
 fi

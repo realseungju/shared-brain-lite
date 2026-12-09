@@ -8,6 +8,8 @@ import re
 import sys
 
 ERRORS: list[str] = []
+WARNINGS: list[str] = []
+CONTEXT_MAX_CHARS = 4_000
 
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 TASK_FILE = re.compile(rf"^T(\d{{4}}-\d{{2}}-\d{{2}})-({SLUG})\.md$")
@@ -71,6 +73,18 @@ def check_entry_stubs(root: Path) -> None:
             error(f"entry point missing: {name}")
         elif "system/RULES.md" not in path.read_text(encoding="utf-8"):
             error(f"entry point does not point at system/RULES.md: {name}")
+
+
+def check_context(root: Path) -> None:
+    path = root / "system/context.md"
+    if path.is_file():
+        size = len(path.read_text(encoding="utf-8"))
+        if size > CONTEXT_MAX_CHARS:
+            WARNINGS.append(
+                f"context.md: {size:,} characters exceeds the {CONTEXT_MAX_CHARS:,}-character "
+                "reading budget; keep current state, next steps, important constraints, and "
+                "links here; move history to linked documents"
+            )
 
 
 def check_tasks(root: Path) -> None:
@@ -168,21 +182,29 @@ def main() -> int:
         pass
 
     ERRORS.clear()
+    WARNINGS.clear()
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
     if not root.is_dir():
         print(f"[FATAL] repository root not found: {root}", file=sys.stderr)
         return 2
 
-    check_required(root)
-    check_entry_stubs(root)
-    check_tasks(root)
-    check_sessions(root)
+    try:
+        check_required(root)
+        check_entry_stubs(root)
+        check_context(root)
+        check_tasks(root)
+        check_sessions(root)
+    except (OSError, UnicodeError) as exc:
+        print(f"[FATAL] could not read repository files: {exc}", file=sys.stderr)
+        return 2
 
     for message in ERRORS:
         print(f"[ERROR] {message}")
-    if ERRORS:
-        print(f"\nbrain-lint: ERROR {len(ERRORS)}")
-        return 1
+    for message in WARNINGS:
+        print(f"[WARN] {message}")
+    if ERRORS or WARNINGS:
+        print(f"\nbrain-lint: ERROR {len(ERRORS)} · WARN {len(WARNINGS)}")
+        return 1 if ERRORS else 0
     print("brain-lint: clean ✓")
     return 0
 

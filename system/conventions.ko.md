@@ -1,5 +1,5 @@
 > **Canonical: [`conventions.md`](conventions.md) (English).** This is a translation and may
-> lag. Synced from commit: `fb134ea`.
+> lag. Synced from commit: `476a9fa` (2026-10-27, 0.2.0 candidate).
 > 이 문서는 번역본입니다. 규칙이 어긋나면 영어 정본이 우선합니다.
 
 # Conventions
@@ -82,3 +82,17 @@ Conventional Commits를 권장한다.
 - 같은 내용을 여러 문서에 복제하지 않는다.
 - 실제 상태와 재사용 지식을 분리한다.
 - 다음 에이전트가 필요한 만큼만 남긴다.
+
+## 현재 상태와 이력
+
+`system/context.md`의 읽기 예산은 **4,000자**다. Markdown·공백을 포함한 Unicode 문자 수이며,
+줄바꿈은 정규화해 센다. 4,000자까지 허용하고 초과하면 WARN과 exit 0을 낸다. 토큰 추정치가
+아닌 편집 기준이다. 구조 오류는 exit 1, 파일을 읽지 못하면 exit 2다.
+
+context에는 현재 상태·다음 행동·중요한 제약·정본 링크를 둔다. 상세 결론은 프로젝트의
+정본 문서에 둔다. 날짜별 이력과 현재 결론을 구분하고 옛 결론을 바꾸면 정정 내용을 남긴다.
+요약을 줄여도 중요한 제한은 보존한다. 옛 session·완료 표시·복사한 수치만으로 현재도
+유효하다고 판단하지 않는다.
+
+[예시](../examples/memory/README.md)는 이 구분을 보여준다. 연구 문서에 새 제목·필드를
+강제하지 않는다. `brain-lint`는 research 내용을 검사하지 않는다(ADR-001).

@@ -14,6 +14,10 @@
 
 Do not read the whole repository every session.
 
+Keep `context.md` short: current state, next steps, important constraints, and links.
+History belongs in linked documents. A session describes what was true then; check the
+current canonical document before acting on an old conclusion.
+
 ## Reading tiers
 
 | Tier | When | What |
@@ -33,6 +37,8 @@ inbox → planning/spec → tasks/backlog → tasks/doing → tasks/done
 - When a task starts, move it to `doing/` and fill in `agent` and `started`.
 - When it finishes, move it to `done/` and fill in `finished`, `closed_reason`, `result`.
 - One task has one active writer.
+- Coordinate one active writer per project area and per shared rules file, even across
+  different tasks. Re-read shared state before declaring work complete or obsolete.
 
 Field names and allowed values are all in `system/conventions.md`. `brain-lint` rejects a
 file that leaves them out, so read the table instead of guessing.
@@ -58,6 +64,18 @@ Leave a session summary if the next agent needs to know about the work.
 - Changes to the current state go into `system/context.md`.
 - Reusable lessons are promoted to `knowledge/`.
 - A typo fix or a wording change can skip the task and the session summary.
+- Name the machine when recording installation, removal, or settings outside Git; sharing
+  the repository does not share that machine's state.
+
+## Scope and extensions
+
+These rules govern this repository. Another repository's own rules govern work there.
+Keep reusable logic and file formats tool-neutral; optional adapters may use each agent's
+tools, but the core must remain callable from a shell without them.
+
+Run `python infra/brain-check.py` when setting up or troubleshooting, not every session.
+It reports runtime, Git, hook connection, and lint status without changing them. A matching
+hook file is not proof it executed. See [upgrade and verification steps](../UPGRADING.md).
 
 ## Research records
 
