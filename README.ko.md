@@ -1,12 +1,13 @@
 # Shared Brain Lite
 
-여러 AI 에이전트가 Git 저장소를 **공용 장기 기억**으로 쓰기 위한 경량 스타터입니다.
+Shared Brain Lite는 **AI 코딩 에이전트의 장기 기억을 Git으로 공유하는 템플릿**입니다.
+Claude Code, Codex CLI, Gemini CLI, GitHub Copilot에서 같은 저장소를 열면 새 채팅이나
+다른 도구에서도 이전 작업을 이어갈 수 있습니다.
 
 [빠른 시작](https://realseungju.github.io/shared-brain-lite/quick-start/) · English: [README.md](README.md)
 
-채팅 세션은 잊습니다. Claude·Codex·Gemini·Copilot은 서로의 기억을 공유하지 않습니다.
-이 저장소는 기억을 *저장소 자체*에 둡니다 — 평문 Markdown, 모든 도구가 읽는 단일 진입점,
-그리고 기록이 썩지 않게 막는 lint 게이트.
+프로젝트 맥락, 결정 사항, 작업 현황, 세션 요약을 일반 Markdown 파일로 기록합니다.
+각 에이전트는 같은 저장소의 운영 규칙을 따르고, `brain-lint`는 기록 형식을 검사합니다.
 
 ```text
 아이디어 캡처 → 계획·Spec → Task → 작업 → Session 요약 → 다음 에이전트

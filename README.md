@@ -1,12 +1,13 @@
 # Shared Brain Lite
 
-A lightweight starter for using a Git repository as **shared long-term memory across AI agents**.
+Shared Brain Lite is a **Git-based template for shared long-term memory across AI coding agents**.
+Use the same repository with Claude Code, Codex CLI, Gemini CLI, or GitHub Copilot
+to pick up where you left off in a new chat or with a different tool.
 
 [Quick Start (Korean)](https://realseungju.github.io/shared-brain-lite/quick-start/) · 한국어 문서: [README.ko.md](README.ko.md)
 
-Chat sessions forget. Different tools — Claude, Codex, Gemini, Copilot — don't share memory
-with each other. This repo makes the *repository* the memory instead: plain Markdown, one
-entry point every tool reads, and a lint gate that keeps the records honest.
+Project context, decisions, tasks, and session summaries live in plain Markdown. Each
+agent follows the same repository rules, and `brain-lint` checks the record structure.
 
 ```text
 capture → plan/spec → task → work → session summary → next agent
